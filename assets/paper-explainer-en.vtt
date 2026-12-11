@@ -78,13 +78,15 @@ zoom in on the eyelashes and loose hairs.
 In the flower market, watch the thin edges of overlapping
 petals.
 
-00:01:33.660 --> 00:01:41.274
-The same approach also applies to video. In these
-MiniMax-H3-Turbo clips, we scale space and keep the temporal grid.
+00:01:33.580 --> 00:01:37.272
+Here are three 4K clips generated with MiniMax-H3-Turbo.
 
-00:01:42.020 --> 00:01:48.298
-The detail views are crops from the moving 4K output. Check
-the building edges along the river, then the falling water.
+00:01:38.700 --> 00:01:42.624
+CanvasDrift scales the spatial resolution
+and keeps the temporal grid.
+
+00:01:43.860 --> 00:01:47.691
+In the final scene, a botanist studies a garden of giant flowers.
 
 00:01:49.060 --> 00:01:54.470
 For a controlled comparison, every scaling method uses the

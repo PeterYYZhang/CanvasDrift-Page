@@ -7,12 +7,12 @@
   <meta name="description" content="CanvasDrift uses cross-scale self-verification to generate 4K images with frozen few-step diffusion models. Explore paper results and the open FLUX.2-klein-4B implementation.">
   <meta property="og:title" content="CanvasDrift · Few-step diffusion at 4K">
   <meta property="og:description" content="Paper overview, 4K results, matched detail comparisons, and the open FLUX.2-klein-4B implementation.">
-  <meta property="og:image" content="https://peteryyzhang.github.io/CanvasDrift-Page/assets/hero-poster.webp">
+  <meta property="og:image" content="https://peteryyzhang.github.io/CanvasDrift-Page/assets/paper-teaser.webp">
   <link rel="canonical" href="https://peteryyzhang.github.io/CanvasDrift-Page/">
   <link rel="icon" href="assets/canyon-detail.webp" type="image/webp">
-  <link rel="stylesheet" href="style.css?v=extended">
+  <link rel="stylesheet" href="style.css?v=teaser">
   <script src="assets/examples.js" defer></script>
-  <script src="project.js?v=extended" defer></script>
+  <script src="project.js?v=teaser" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,8 +29,7 @@
   <main id="main">
     <section id="top" class="hero" aria-labelledby="project-name">
       <div class="hero-backdrop" aria-hidden="true">
-        <img src="assets/hero-poster.webp" width="1600" height="900" fetchpriority="high" alt="">
-        <video id="hero-motion" muted playsinline loop preload="none" data-src="assets/hero-motion.mp4"></video>
+        <img src="assets/paper-teaser.webp" width="2400" height="1431" fetchpriority="high" alt="">
       </div>
       <div class="container hero-content">
         <p class="eyebrow">Cross-scale self-verification</p>
@@ -48,10 +47,7 @@
           <div><dt>Denoising</dt><dd>4 intervals</dd></div>
           <div><dt>VAE</dt><dd>1 final decode</dd></div>
         </dl>
-        <div class="hero-media-label">
-          <span>River at dawn · MiniMax-H3-Turbo</span>
-          <button type="button" id="hero-motion-toggle" hidden>Play background</button>
-        </div>
+        <a class="hero-teaser-link" href="assets/paper-teaser.webp">View the paper teaser</a>
       </div>
     </section>
 
@@ -59,27 +55,27 @@
       <div class="container">
         <div class="section-heading">
           <h2 id="video-title">Paper walkthrough</h2>
-          <p>See how CanvasDrift repairs conflicting proposals, then zoom into 4K images and moving footage. The walkthrough also covers the paper’s comparisons and ablations.</p>
+          <p>See how CanvasDrift repairs conflicting proposals, examine 4K image details, and watch full-frame 4K clips. The walkthrough also covers the paper’s comparisons and ablations.</p>
         </div>
         <figure class="video-demo">
           <video id="paper-explainer" controls playsinline preload="none" poster="assets/paper-explainer-poster.webp" aria-label="CanvasDrift paper explainer">
-            <source src="assets/paper-explainer.mp4?v=extended" type="video/mp4">
-            <track kind="captions" src="assets/paper-explainer-en.vtt?v=extended" srclang="en" label="English" default>
-            <track kind="subtitles" src="assets/paper-explainer-zh.vtt?v=extended" srclang="zh-Hans" label="简体中文">
+            <source src="assets/paper-explainer.mp4?v=full-frame" type="video/mp4">
+            <track kind="captions" src="assets/paper-explainer-en.vtt?v=full-frame" srclang="en" label="English" default>
+            <track kind="subtitles" src="assets/paper-explainer-zh.vtt?v=full-frame" srclang="zh-Hans" label="简体中文">
             <track kind="chapters" src="assets/paper-explainer-chapters.vtt" srclang="en" label="Chapters">
-            Your browser cannot play this video. <a href="assets/paper-explainer.mp4?v=extended">Open the paper explainer MP4</a>.
+            Your browser cannot play this video. <a href="assets/paper-explainer.mp4?v=full-frame">Open the paper explainer MP4</a>.
           </video>
-          <figcaption><strong>3 min 42 sec · English narration · English and Chinese subtitles</strong><a href="assets/paper-explainer.mp4?v=extended" download>Download explainer</a></figcaption>
+          <figcaption><strong>3 min 42 sec · English narration · English and Chinese subtitles</strong><a href="assets/paper-explainer.mp4?v=full-frame" download>Download explainer</a></figcaption>
         </figure>
         <nav class="video-chapters" aria-label="Walkthrough chapters">
-          <a href="assets/paper-explainer.mp4?v=extended#t=0"><span>0:00</span> Motivation</a>
-          <a href="assets/paper-explainer.mp4?v=extended#t=23.24"><span>0:23</span> How it works</a>
-          <a href="assets/paper-explainer.mp4?v=extended#t=82.8"><span>1:23</span> 4K images</a>
-          <a href="assets/paper-explainer.mp4?v=extended#t=93.36"><span>1:33</span> 4K video</a>
-          <a href="assets/paper-explainer.mp4?v=extended#t=108.76"><span>1:49</span> Experiments</a>
-          <a href="assets/paper-explainer.mp4?v=extended#t=158.12"><span>2:38</span> Ablations</a>
+          <a href="assets/paper-explainer.mp4?v=full-frame#t=0"><span>0:00</span> Motivation</a>
+          <a href="assets/paper-explainer.mp4?v=full-frame#t=23.24"><span>0:23</span> How it works</a>
+          <a href="assets/paper-explainer.mp4?v=full-frame#t=82.8"><span>1:23</span> 4K images</a>
+          <a href="assets/paper-explainer.mp4?v=full-frame#t=93.36"><span>1:33</span> 4K video</a>
+          <a href="assets/paper-explainer.mp4?v=full-frame#t=108.76"><span>1:49</span> Experiments</a>
+          <a href="assets/paper-explainer.mp4?v=full-frame#t=158.12"><span>2:38</span> Ablations</a>
         </nav>
-        <p class="video-related"><a href="assets/video-demo.mp4">Watch the 4K results reel with MiniMax-H3-Turbo</a>.</p>
+        <p class="video-related"><a href="assets/video-demo.mp4?v=full-frame">Watch the 4K results reel with MiniMax-H3-Turbo</a>.</p>
       </div>
     </section>
 

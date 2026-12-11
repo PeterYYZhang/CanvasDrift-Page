@@ -151,49 +151,9 @@ window.addEventListener("hashchange", () => {
   }
 });
 
-const hero = document.querySelector("#top");
-const motion = document.querySelector("#hero-motion");
-const motionToggle = document.querySelector("#hero-motion-toggle");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let heroVisible = false;
-let motionChoice = null;
-
-function syncMotion() {
-  const automatic = !reducedMotion.matches && !navigator.connection?.saveData;
-  const shouldPlay = heroVisible && !document.hidden && (motionChoice ?? automatic);
-  if (!shouldPlay) {
-    motion.pause();
-    return;
-  }
-  if (!motion.hasAttribute("src")) motion.src = motion.dataset.src;
-  motion.play().catch(() => { motionToggle.textContent = "Play background"; });
-}
-
-motionToggle.hidden = !motion.canPlayType("video/mp4");
-motionToggle.addEventListener("click", () => {
-  motionChoice = motion.paused;
-  syncMotion();
-});
-motion.addEventListener("playing", () => {
-  motion.classList.add("is-playing");
-  motionToggle.textContent = "Pause background";
-});
-motion.addEventListener("pause", () => { motionToggle.textContent = "Play background"; });
-motion.addEventListener("error", () => {
-  motion.classList.remove("is-playing");
-  motionToggle.hidden = true;
-});
-reducedMotion.addEventListener("change", syncMotion);
-document.addEventListener("visibilitychange", syncMotion);
-
 const chapterLinks = [...document.querySelectorAll(".topbar nav a")];
 const chapterSections = chapterLinks.map((link) => document.getElementById(link.hash.slice(1)));
 if ("IntersectionObserver" in window) {
-  const motionObserver = new IntersectionObserver(([entry]) => {
-    heroVisible = entry.isIntersecting;
-    syncMotion();
-  }, { threshold: 0.12 });
-  motionObserver.observe(hero);
   const visibleChapters = new Set();
   const chapterObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -207,9 +167,6 @@ if ("IntersectionObserver" in window) {
     });
   }, { rootMargin: "-20% 0px -64% 0px" });
   chapterSections.forEach((section) => chapterObserver.observe(section));
-} else {
-  heroVisible = true;
-  syncMotion();
 }
 
 const viewer = document.querySelector("#viewer");
