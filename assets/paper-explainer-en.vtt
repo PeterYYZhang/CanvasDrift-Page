@@ -78,80 +78,83 @@ zoom in on the eyelashes and loose hairs.
 In the flower market, watch the thin edges of overlapping
 petals.
 
-00:01:33.580 --> 00:01:37.272
-Here are three 4K clips generated with MiniMax-H3-Turbo.
+00:01:33.580 --> 00:01:36.784
+These four clips use MiniMax-H3-Turbo at 4K.
 
 00:01:38.700 --> 00:01:42.624
 CanvasDrift scales the spatial resolution
 and keeps the temporal grid.
 
-00:01:43.860 --> 00:01:47.691
-In the final scene, a botanist studies a garden of giant flowers.
+00:01:43.860 --> 00:01:46.519
+A botanist studies a garden of giant flowers.
 
-00:01:49.060 --> 00:01:54.470
+00:01:48.980 --> 00:01:52.057
+Finally, here is a quiet moment of reading by the window.
+
+00:01:54.220 --> 00:01:59.630
 For a controlled comparison, every scaling method uses the
 same FLUX.2-klein-4B backbone.
 
-00:01:54.650 --> 00:02:01.068
+00:01:59.810 --> 00:02:06.228
 On the fisherman, compare the eyelid and the edge of the white
 beard. Each column zooms in on the same part at the same
 scale.
 
-00:02:01.820 --> 00:02:08.818
+00:02:06.980 --> 00:02:13.978
 On the macaws, look at the eye ring and the layered wing
 feathers. The pairs of crops separate local texture from the
 overall composition.
 
-00:02:09.580 --> 00:02:14.642
+00:02:14.740 --> 00:02:19.802
 We evaluate one thousand Aesthetic-4K prompts against ten
 thousand reference images.
 
-00:02:14.822 --> 00:02:21.045
+00:02:19.982 --> 00:02:26.205
 On the shared backbone, CanvasDrift has the lowest image and
 patch FID, at about twenty seconds per image.
 
-00:02:21.780 --> 00:02:30.195
+00:02:26.940 --> 00:02:35.355
 The system-level experiment lets each method keep its own
 backbone and checkpoint. CanvasDrift 9B is close to native
 FLUX 3 in patch FID.
 
-00:02:30.375 --> 00:02:37.663
+00:02:35.535 --> 00:02:42.823
 We also check the image power spectrum. CanvasDrift is closest
 to the real image slope in the shared backbone comparison.
 
-00:02:38.420 --> 00:02:46.983
+00:02:43.580 --> 00:02:52.143
 Now remove verification. The Paris example shows a ghost
 beside the shoulder and a second person. The raw test alone
 still lets the repeated person through.
 
-00:02:47.163 --> 00:02:51.285
+00:02:52.323 --> 00:02:56.445
 The full model uses both similarity tests to keep the
 compatible proposal.
 
-00:02:52.020 --> 00:03:02.325
+00:02:57.180 --> 00:03:07.485
 Without cross-scale drift, a detached shoe and a broken wall
 remain. Averaging makes the face and coat soft. Both full
 schedules preserve the subject and the detail in this example.
 
-00:03:03.060 --> 00:03:09.260
+00:03:08.220 --> 00:03:14.420
 Across one hundred matched prompts, we count duplicates or
 ghost contours absent from the native 1K reference.
 
-00:03:09.440 --> 00:03:16.870
+00:03:14.600 --> 00:03:22.030
 On this set, 71 images have errors without verification,
 one with the full direct method, and none with the full
 progressive method.
 
-00:03:17.620 --> 00:03:28.333
+00:03:22.780 --> 00:03:33.493
 The fifth double-stream block responds more to structural edits
 in 97% of equal-latent pairs and runs faster than the later
 single-stream block.
 
-00:03:29.100 --> 00:03:36.472
+00:03:34.260 --> 00:03:41.632
 From 4K images to moving scenes, CanvasDrift uses the
 generator itself to check which fine proposals fit the larger
 structure.
 
-00:03:36.652 --> 00:03:41.645
+00:03:41.812 --> 00:03:46.805
 The project page has the original images, the video reel, and
 the paper comparisons.
