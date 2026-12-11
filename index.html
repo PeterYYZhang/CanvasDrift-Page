@@ -7,7 +7,7 @@
   <meta name="description" content="CanvasDrift uses cross-scale self-verification to generate 4K images with frozen few-step diffusion models. Explore paper results and the open FLUX.2-klein-4B implementation.">
   <meta property="og:title" content="CanvasDrift · Few-step diffusion at 4K">
   <meta property="og:description" content="Paper overview, 4K results, matched detail comparisons, and the open FLUX.2-klein-4B implementation.">
-  <meta property="og:image" content="https://peteryyzhang.github.io/CanvasDrift-Page/assets/canyon.webp">
+  <meta property="og:image" content="https://peteryyzhang.github.io/CanvasDrift-Page/assets/hero-poster.webp">
   <link rel="canonical" href="https://peteryyzhang.github.io/CanvasDrift-Page/">
   <link rel="icon" href="assets/canyon-detail.webp" type="image/webp">
   <link rel="stylesheet" href="style.css">
@@ -20,41 +20,64 @@
     <div class="container topbar-content">
       <a class="wordmark" href="#top" aria-label="CanvasDrift home"><span class="mark" aria-hidden="true"></span>CanvasDrift</a>
       <nav aria-label="Main navigation">
-        <a href="#method">Method</a><a href="#results">Results</a><a href="#video">Video</a><a href="#compare">Comparisons</a>
+        <a href="#video">Video</a><a href="#method">Method</a><a href="#results">Gallery</a><a href="#compare">Comparisons</a>
       </nav>
       <a class="top-code" href="https://github.com/PeterYYZhang/CanvasDrift-4B">GitHub</a>
     </div>
   </header>
 
   <main id="main">
-    <section id="top" class="hero container" aria-labelledby="project-name">
-      <div class="hero-copy">
+    <section id="top" class="hero" aria-labelledby="project-name">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/hero-poster.webp" width="1600" height="900" fetchpriority="high" alt="">
+        <video id="hero-motion" muted playsinline loop preload="none" data-src="assets/hero-motion.mp4"></video>
+      </div>
+      <div class="container hero-content">
         <p class="eyebrow">Cross-scale self-verification</p>
         <h1 id="project-name">Canvas<span>Drift</span></h1>
-        <p class="hero-title">Ultra-high-resolution generation with few-step diffusion models</p>
-        <p class="hero-description">Keep the composition coherent and recover local detail at 4K with a frozen generator and four denoising intervals.</p>
+        <p class="hero-title">Ultra-high-resolution generation<br class="hero-break"> with few-step diffusion models</p>
+        <p class="hero-description">The frozen model checks each fine proposal against a coarser view before it updates the canvas.</p>
         <div class="actions">
-          <a class="button primary" href="https://github.com/PeterYYZhang/CanvasDrift-4B">View code</a>
-          <a class="button secondary" href="#method">Paper overview</a>
+          <a class="button primary" href="#video">Watch the paper explainer</a>
+          <a class="button secondary" href="#results">Explore 4K results</a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <div class="hero-photo">
-          <a class="hero-link inspect" data-example="canyon" href="assets/canyon-4k.webp" aria-label="Inspect the sandstone canyon at 4K">
-            <img src="assets/canyon.webp" width="1600" height="1600" fetchpriority="high" alt="Sunlight falls into a red sandstone canyon with finely layered walls.">
-          </a>
-          <div class="hero-inset">
-            <img src="assets/canyon-detail.webp" width="272" height="272" alt="Crop of the canyon showing thin sandstone layers.">
-          </div>
+      <div class="container hero-bottom">
+        <dl class="hero-facts" aria-label="Progressive inference recipe">
+          <div><dt>Output</dt><dd>4096 × 4096</dd></div>
+          <div><dt>Denoising</dt><dd>4 intervals</dd></div>
+          <div><dt>VAE</dt><dd>1 final decode</dd></div>
+        </dl>
+        <div class="hero-media-label">
+          <span>River at dawn · MiniMax-H3-Turbo</span>
+          <button type="button" id="hero-motion-toggle" hidden>Play background</button>
         </div>
-        <figcaption><strong>Sandstone slot canyon</strong><span>FLUX.2-klein-4B · 4096 × 4096</span></figcaption>
-      </figure>
+      </div>
+    </section>
+
+    <section class="section video-section" id="video" aria-labelledby="video-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="video-title">Paper walkthrough</h2>
+          <p>Follow a repeated-subject example through multiscale proposals, self-verification and repair, and the shared canvas update.</p>
+        </div>
+        <figure class="video-demo">
+          <video controls playsinline preload="none" poster="assets/paper-explainer-poster.webp" aria-label="CanvasDrift paper explainer">
+            <source src="assets/paper-explainer.mp4" type="video/mp4">
+            <track kind="captions" src="assets/paper-explainer-en.vtt" srclang="en" label="English" default>
+            <track kind="subtitles" src="assets/paper-explainer-zh.vtt" srclang="zh-Hans" label="简体中文">
+            Your browser cannot play this video. <a href="assets/paper-explainer.mp4">Open the paper explainer MP4</a>.
+          </video>
+          <figcaption><strong>1 min 43 sec · English narration · English and Chinese subtitles</strong><a href="assets/paper-explainer.mp4" download>Download explainer</a></figcaption>
+        </figure>
+        <p class="video-related"><a href="assets/video-demo.mp4">Watch the 4K results reel with MiniMax-H3-Turbo</a>.</p>
+      </div>
     </section>
 
     <section class="method section" id="method" aria-labelledby="method-title">
       <div class="container">
         <div class="section-heading">
-          <div><p class="eyebrow">Method</p><h2 id="method-title">Local detail, coherent structure</h2></div>
+          <div><p class="eyebrow">Method</p><h2 id="method-title">How CanvasDrift checks proposals</h2></div>
           <p>Few-step models have little time to repair structural conflicts. CanvasDrift checks proposals across scales inside each denoising interval, while both the layout and the detail can still change.</p>
         </div>
         <figure class="diagram">
@@ -73,118 +96,110 @@
 
     <section class="container section" id="results" aria-labelledby="results-title">
       <div class="section-heading">
-        <div><p class="eyebrow">Gallery</p><h2 id="results-title">Explore the 4K results</h2></div>
+        <h2 id="results-title">4K gallery</h2>
         <p>Images from the paper’s FLUX.2-klein-4B results. Select any image to open its full-resolution view and generation prompt.</p>
       </div>
+      <div class="gallery-toolbar">
+        <div class="switch" role="group" aria-label="Filter the gallery">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="photography" aria-pressed="false">Photography</button>
+          <button type="button" data-filter="fantasy" aria-pressed="false">Fantasy</button>
+          <button type="button" data-filter="sci-fi" aria-pressed="false">Sci-fi</button>
+        </div>
+        <span class="metadata" id="gallery-count" role="status">15 images</span>
+      </div>
       <div class="gallery">
-        <figure id="demo-peony">
+        <figure id="demo-peony" data-style="photography">
           <a class="inspect" data-example="peony" href="assets/peony-4k.webp">
             <img src="assets/peony.webp" width="840" height="840" loading="lazy" alt="Pink peonies and white sweet peas sit in two metal buckets at a market stall.">
           </a>
           <figcaption><strong>Peony stall</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-alpine">
+        <figure id="demo-alpine" data-style="photography">
           <a class="inspect" data-example="alpine" href="assets/alpine-4k.webp">
             <img src="assets/alpine.webp" width="840" height="840" loading="lazy" alt="Villagers walk between wooden chalets beneath snow-capped Alpine peaks.">
           </a>
           <figcaption><strong>Swiss alpine village</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-winter">
+        <figure id="demo-winter" data-style="photography">
           <a class="inspect" data-example="winter" href="assets/winter-4k.webp">
             <img src="assets/winter.webp" width="840" height="840" loading="lazy" alt="A woman in a knitted scarf looks toward the camera in a snowy pine forest.">
           </a>
           <figcaption><strong>Winter forest portrait</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-canyon">
+        <figure id="demo-canyon" data-style="photography">
           <a class="inspect" data-example="canyon" href="assets/canyon-4k.webp">
             <img src="assets/canyon.webp" width="1600" height="1600" loading="lazy" alt="Curved sandstone walls surround a sunlit canyon floor.">
           </a>
           <figcaption><strong>Sandstone slot canyon</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-greenhouse">
+        <figure id="demo-greenhouse" data-style="sci-fi">
           <a class="inspect" data-example="greenhouse" href="assets/greenhouse-4k.webp">
             <img src="assets/greenhouse.webp" width="840" height="840" loading="lazy" alt="An astronaut stands beside a glass greenhouse on the Moon.">
           </a>
           <figcaption><strong>Lunar greenhouse</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-hanbok">
+        <figure id="demo-hanbok" data-style="photography">
           <a class="inspect" data-example="hanbok" href="assets/hanbok-4k.webp">
             <img src="assets/hanbok.webp" width="840" height="840" loading="lazy" alt="Portrait of a woman in a pale pink hanbok in a flowering garden.">
           </a>
           <figcaption><strong>Spring portrait</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-market">
+        <figure id="demo-market" data-style="photography">
           <a class="inspect" data-example="market" href="assets/market-4k.webp">
             <img src="assets/market.webp" width="840" height="840" loading="lazy" alt="Flower stalls line a sunlit stone courtyard.">
           </a>
           <figcaption><strong>Courtyard flower market</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-castle">
+        <figure id="demo-castle" data-style="fantasy">
           <a class="inspect" data-example="castle" href="assets/castle-4k.webp">
             <img src="assets/castle.webp" width="840" height="840" loading="lazy" alt="A flower-lined stone path leads toward a castle tower through a misty forest.">
           </a>
           <figcaption><strong>Enchanted forest path</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-neon">
+        <figure id="demo-neon" data-style="sci-fi">
           <a class="inspect" data-example="neon" href="assets/neon-4k.webp">
             <img src="assets/neon.webp" width="840" height="840" loading="lazy" alt="A stylized portrait with bright pink hair and blue eyes against a neon-lit street.">
           </a>
           <figcaption><strong>Neon portrait</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-spacecraft">
+        <figure id="demo-spacecraft" data-style="sci-fi">
           <a class="inspect" data-example="spacecraft" href="assets/spacecraft-4k.webp">
             <img src="assets/spacecraft.webp" width="840" height="840" loading="lazy" alt="A weathered cylindrical spacecraft rests among evergreen trees and ferns.">
           </a>
           <figcaption><strong>Abandoned forest spacecraft</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-phoenix">
+        <figure id="demo-phoenix" data-style="fantasy">
           <a class="inspect" data-example="phoenix" href="assets/phoenix-4k.webp">
             <img src="assets/phoenix.webp" width="840" height="840" loading="lazy" alt="Golden phoenix with extended wings against a star field.">
           </a>
           <figcaption><strong>Golden phoenix</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-elves">
+        <figure id="demo-elves" data-style="fantasy">
           <a class="inspect" data-example="elves" href="assets/elves-4k.webp">
             <img src="assets/elves.webp" width="840" height="840" loading="lazy" alt="A fantasy portrait of an elven queen dressed in translucent silk.">
           </a>
           <figcaption><strong>Elven queen</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-coral">
+        <figure id="demo-coral" data-style="fantasy">
           <a class="inspect" data-example="coral" href="assets/coral-4k.webp">
             <img src="assets/coral.webp" width="840" height="840" loading="lazy" alt="A figure on a throne inside a submerged coral palace.">
           </a>
           <figcaption><strong>Underwater throne</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-shrine">
+        <figure id="demo-shrine" data-style="sci-fi">
           <a class="inspect" data-example="shrine" href="assets/shrine-4k.webp">
             <img src="assets/shrine.webp" width="840" height="840" loading="lazy" alt="Worshippers gather around a holographic shrine built into a canyon.">
           </a>
           <figcaption><strong>Holographic canyon shrine</strong><span>4096 × 4096</span></figcaption>
         </figure>
-        <figure id="demo-fairground">
+        <figure id="demo-fairground" data-style="sci-fi">
           <a class="inspect" data-example="fairground" href="assets/fairground-4k.webp">
             <img src="assets/fairground.webp" width="840" height="840" loading="lazy" alt="Visitors walk through an ornate fairground beneath a giant blue-rimmed black hole.">
           </a>
           <figcaption><strong>Cosmic fairground</strong><span>4096 × 4096</span></figcaption>
         </figure>
       </div>
-    </section>
-
-    <section class="container section video-section" id="video" aria-labelledby="video-title">
-      <div class="section-heading">
-        <div><p class="eyebrow">Paper walkthrough</p><h2 id="video-title">CanvasDrift explained</h2></div>
-        <p>Follow a repeated-subject example through multiscale proposals, self-verification and repair, and the shared canvas update.</p>
-      </div>
-      <figure class="video-demo">
-        <video controls playsinline preload="none" poster="assets/paper-explainer-poster.webp" aria-label="CanvasDrift paper explainer">
-          <source src="assets/paper-explainer.mp4" type="video/mp4">
-          <track kind="captions" src="assets/paper-explainer-en.vtt" srclang="en" label="English" default>
-          <track kind="subtitles" src="assets/paper-explainer-zh.vtt" srclang="zh-Hans" label="简体中文">
-          Your browser cannot play this video. <a href="assets/paper-explainer.mp4">Open the paper explainer MP4</a>.
-        </video>
-        <figcaption><strong>1 min 43 sec · English narration · English and Chinese subtitles</strong><a href="assets/paper-explainer.mp4" download>Download explainer</a></figcaption>
-      </figure>
-      <p class="video-related"><a href="assets/video-demo.mp4">Watch the separate 4K results reel with MiniMax-H3-Turbo</a>.</p>
     </section>
 
     <section class="compare section" id="compare" aria-labelledby="compare-title">
@@ -194,15 +209,34 @@
           <p>Compare aligned 4K crops of the eye and beard, or the eye and feathers. Each crop covers the same number of source pixels and is positioned on the corresponding part of the subject.</p>
         </div>
         <div class="comparison-controls">
-          <div class="switch" aria-label="Comparison image">
+          <div class="switch" role="group" aria-label="Comparison image">
             <button type="button" data-case="fisherman" aria-pressed="true">Fisherman</button>
             <button type="button" data-case="macaws" aria-pressed="false">Macaws</button>
           </div>
           <span class="metadata">FLUX.2-klein-4B · Seed 42</span>
         </div>
         <p id="case-prompt" class="case-prompt">Close-up portrait of an elderly fisherman with a weathered face and a white beard, wearing a knitted wool cap, a harbor with boats in the background, soft natural light, 85mm photograph.</p>
+        <div class="detail-panel" id="comparison-detail">
+          <div class="wipe-stage">
+            <img id="wipe-base" width="512" height="512" alt="1K bicubic eye crop" src="assets/fisherman-pixel-detail-1.webp">
+            <img id="wipe-ours" width="512" height="512" alt="CanvasDrift eye crop" src="assets/fisherman-ours-detail-1.webp">
+            <span class="wipe-boundary" aria-hidden="true"></span>
+            <span class="wipe-label wipe-label-ours">CanvasDrift</span>
+            <span class="wipe-label wipe-label-base">1K + bicubic</span>
+          </div>
+          <div class="wipe-tools">
+            <h3>Compare a detail</h3>
+            <p>Move the divider to inspect the same region across both methods.</p>
+            <div class="switch detail-switch" role="group" aria-label="Detail region">
+              <button type="button" data-detail="0" aria-pressed="true">Eye</button>
+              <button type="button" data-detail="1" aria-pressed="false">Beard edge</button>
+            </div>
+            <label for="wipe-range">CanvasDrift reveal</label>
+            <input type="range" id="wipe-range" min="0" max="100" value="50">
+          </div>
+        </div>
         <div id="comparison-results" class="comparison-grid" aria-label="Matched comparison images"></div>
-        <noscript><p>Enable JavaScript to switch between the two comparison cases.</p></noscript>
+        <noscript><p>The comparison controls require JavaScript.</p></noscript>
       </div>
     </section>
 

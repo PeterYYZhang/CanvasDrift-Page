@@ -20,6 +20,34 @@ const methods = [
 ];
 const caseButtons = Array.from(document.querySelectorAll("[data-case]"));
 const comparison = document.querySelector("#comparison-results");
+const detailButtons = [...document.querySelectorAll("[data-detail]")];
+const detailPanel = document.querySelector("#comparison-detail");
+const wipeRange = document.querySelector("#wipe-range");
+let activeCase = "fisherman";
+
+function showDetail(index) {
+  const region = cases[activeCase].details[index];
+  for (const button of detailButtons) {
+    button.textContent = cases[activeCase].details[Number(button.dataset.detail)];
+    button.setAttribute("aria-pressed", String(Number(button.dataset.detail) === index));
+  }
+  for (const [id, method, label] of [
+    ["#wipe-base", "pixel", "1K + bicubic"],
+    ["#wipe-ours", "ours", "CanvasDrift"],
+  ]) {
+    const image = document.querySelector(id);
+    image.src = `assets/${activeCase}-${method}-detail-${index + 1}.webp`;
+    image.alt = `${label} — ${region} crop`;
+  }
+}
+
+function revealDetail() {
+  const value = Number(wipeRange.value);
+  detailPanel.style.setProperty("--cut", `${value}%`);
+  wipeRange.setAttribute("aria-valuetext", `${value} percent CanvasDrift`);
+  detailPanel.querySelector(".wipe-label-ours").hidden = value === 0;
+  detailPanel.querySelector(".wipe-label-base").hidden = value === 100;
+}
 
 function imageLink(path, label, caption = "") {
   const link = document.createElement("a");
@@ -40,6 +68,7 @@ function imageLink(path, label, caption = "") {
 
 function showCase(id) {
   const selected = cases[id];
+  activeCase = id;
   for (const button of caseButtons) {
     button.setAttribute("aria-pressed", String(id === button.dataset.case));
   }
@@ -61,10 +90,98 @@ function showCase(id) {
     return card;
   });
   comparison.replaceChildren(...panels);
+  showDetail(0);
 }
 
 caseButtons.forEach((button) => button.addEventListener("click", () => showCase(button.dataset.case)));
+detailButtons.forEach((button) => button.addEventListener("click", () => showDetail(Number(button.dataset.detail))));
+wipeRange.addEventListener("input", revealDetail);
 showCase("fisherman");
+revealDetail();
+
+const galleryCards = [...document.querySelectorAll(".gallery figure")];
+const galleryFilters = [...document.querySelectorAll("[data-filter]")];
+function filterGallery(filter) {
+  let visible = 0;
+  galleryCards.forEach((card) => {
+    card.hidden = filter !== "all" && card.dataset.style !== filter;
+    if (!card.hidden) visible += 1;
+  });
+  galleryFilters.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+  });
+  document.querySelector("#gallery-count").textContent = `${visible} images`;
+}
+
+galleryFilters.forEach((button) => button.addEventListener("click", () => filterGallery(button.dataset.filter)));
+window.addEventListener("hashchange", () => {
+  const item = document.getElementById(window.location.hash.slice(1));
+  if (item?.matches(".gallery figure[hidden]")) {
+    filterGallery("all");
+    item.scrollIntoView();
+  }
+});
+
+const hero = document.querySelector("#top");
+const motion = document.querySelector("#hero-motion");
+const motionToggle = document.querySelector("#hero-motion-toggle");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let heroVisible = false;
+let motionChoice = null;
+
+function syncMotion() {
+  const automatic = !reducedMotion.matches && !navigator.connection?.saveData;
+  const shouldPlay = heroVisible && !document.hidden && (motionChoice ?? automatic);
+  if (!shouldPlay) {
+    motion.pause();
+    return;
+  }
+  if (!motion.hasAttribute("src")) motion.src = motion.dataset.src;
+  motion.play().catch(() => { motionToggle.textContent = "Play background"; });
+}
+
+motionToggle.hidden = !motion.canPlayType("video/mp4");
+motionToggle.addEventListener("click", () => {
+  motionChoice = motion.paused;
+  syncMotion();
+});
+motion.addEventListener("playing", () => {
+  motion.classList.add("is-playing");
+  motionToggle.textContent = "Pause background";
+});
+motion.addEventListener("pause", () => { motionToggle.textContent = "Play background"; });
+motion.addEventListener("error", () => {
+  motion.classList.remove("is-playing");
+  motionToggle.hidden = true;
+});
+reducedMotion.addEventListener("change", syncMotion);
+document.addEventListener("visibilitychange", syncMotion);
+
+const chapterLinks = [...document.querySelectorAll(".topbar nav a")];
+const chapterSections = chapterLinks.map((link) => document.getElementById(link.hash.slice(1)));
+if ("IntersectionObserver" in window) {
+  const motionObserver = new IntersectionObserver(([entry]) => {
+    heroVisible = entry.isIntersecting;
+    syncMotion();
+  }, { threshold: 0.12 });
+  motionObserver.observe(hero);
+  const visibleChapters = new Set();
+  const chapterObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visibleChapters.add(entry.target);
+      else visibleChapters.delete(entry.target);
+    }
+    const current = chapterSections.findLastIndex((section) => visibleChapters.has(section));
+    chapterLinks.forEach((link, index) => {
+      if (index === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }, { rootMargin: "-20% 0px -64% 0px" });
+  chapterSections.forEach((section) => chapterObserver.observe(section));
+} else {
+  heroVisible = true;
+  syncMotion();
+}
 
 const viewer = document.querySelector("#viewer");
 const viewerImage = document.querySelector("#viewer-image");
