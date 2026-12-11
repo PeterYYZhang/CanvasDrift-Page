@@ -88,6 +88,10 @@ figcaption span, .metadata { color: var(--muted); font-size: .875rem; }
 .video-demo video { display: block; aspect-ratio: 16 / 9; width: 100%; background: #111a32; border-radius: 9px; }
 .video-demo figcaption { padding-inline: .35rem; color: #dae3fb; }
 .video-section a { color: #cad5ff; }
+.video-chapters { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .85rem; }
+.video-chapters a { display: inline-flex; gap: .4rem; align-items: baseline; padding: .43rem .65rem; border: 1px solid #53648a; border-radius: 7px; color: #e0e7ff; font-size: .875rem; text-decoration: none; }
+.video-chapters a:hover, .video-chapters a[aria-current="true"] { background: #25355f; border-color: #a9b9ff; }
+.video-chapters span { color: #b8c8fc; font-variant-numeric: tabular-nums; }
 .video-related { text-align: right; margin: .9rem .15rem 0; font-size: .94rem; }
 .method { background: var(--surface); border-bottom: 1px solid var(--line); }
 .diagram { padding: 1.25rem; border: 1px solid var(--line); border-radius: 15px; background: #fff; }

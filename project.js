@@ -99,6 +99,35 @@ wipeRange.addEventListener("input", revealDetail);
 showCase("fisherman");
 revealDetail();
 
+const explainer = document.querySelector("#paper-explainer");
+const explainerChapters = [...document.querySelectorAll(".video-chapters a")].map((link) => ({
+  link,
+  time: Number(link.hash.slice(3)),
+}));
+let pendingChapterTime = null;
+explainer.addEventListener("loadedmetadata", () => {
+  if (pendingChapterTime === null) return;
+  explainer.currentTime = pendingChapterTime;
+  pendingChapterTime = null;
+});
+for (const { link, time } of explainerChapters) {
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !explainer.canPlayType("video/mp4")) return;
+    event.preventDefault();
+    if (explainer.readyState) explainer.currentTime = time;
+    else pendingChapterTime = time;
+    explainer.scrollIntoView({ block: "nearest" });
+    explainer.play().catch(() => {});
+  });
+}
+explainer.addEventListener("timeupdate", () => {
+  const active = explainerChapters.findLast(({ time }) => time <= explainer.currentTime);
+  for (const chapter of explainerChapters) {
+    if (chapter === active) chapter.link.setAttribute("aria-current", "true");
+    else chapter.link.removeAttribute("aria-current");
+  }
+});
+
 const galleryCards = [...document.querySelectorAll(".gallery figure")];
 const galleryFilters = [...document.querySelectorAll("[data-filter]")];
 function filterGallery(filter) {
